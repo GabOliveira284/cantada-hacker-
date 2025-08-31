@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Segredo</title>
+  <style>
+    body {
+      background: black;
+      color: lime;
+      font-family: monospace;
+      font-size: 18px;
+      padding: 20px;
+    }
+    #msg {
+      display: none;
+      font-size: 22px;
+      color: red;
+      text-align: center;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <pre id="matrix"></pre>
+  <div id="msg">O sentido da vida? É você, Isa. 💚</div>
+
+  <script>
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let matrix = document.getElementById("matrix");
+    let interval = setInterval(() => {
+      matrix.textContent += chars[Math.floor(Math.random()*chars.length)];
+      if(matrix.textContent.length > 500) matrix.textContent = "";
+    }, 30);
+
+    setTimeout(() => {
+      clearInterval(interval);
+      matrix.style.display = "none";
+      document.getElementById("msg").style.display = "block";
+    }, 6000); // tempo em ms (6 segundos até aparecer a cantada)
+  </script>
+</body>
+</html>
